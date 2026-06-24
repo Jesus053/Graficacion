@@ -34,7 +34,7 @@ export class CvWireframe {
         let e = this.obj.getE();
         if (e == undefined || vScr == undefined)
             return;
-        this.g.strokeStyle = "#ff8a5c";
+        this.g.strokeStyle = "#dedede";
         this.g.lineWidth = 1.4;
         for (let j = 0; j < nFaces; j++) {
             let pol = polyList[j];
