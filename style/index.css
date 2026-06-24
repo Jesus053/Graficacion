@@ -1,15 +1,17 @@
 :root {
-  --bg-main: #090d16;
-  --bg-panel: #111827;
-  --bg-input: #1f2937;
-  --border: #1f2937;
   
-  --text: #f9fafb;
-  --text-soft: #9ca3af;
+  --bg-main: #000000;       
+  --bg-panel: #0a0a0a;      
+  --bg-input: #141414;      
+  --border: #1f1f1f;       
   
+  /* Textos neutros (sin tintes azulados) */
+  --text: #f5f5f5;          
+  --text-soft: #888888;     
+  /* Acento e interactividad */
   --primary: #ffffff;
-  --primary-hover: #f3f4f6;
-  --accent-glow: rgba(255, 255, 255, 0.05);
+  --primary-hover: #e5e5e5;
+  --accent-glow: rgba(255, 255, 255, 0.03);
 }
 
 * {
@@ -186,15 +188,16 @@ input[type="file"]::-webkit-file-upload-button {
   display: flex;
   justify-content: center;
   align-items: center;
+  min-height: 450px; 
 }
 
 canvas {
-  width: 100% !important;
-  height: auto !important;
-  max-width: 900px;
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
   border-radius: 8px;
   background: #000000;
-  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.6);
 }
 
 /* AREA DE TEXTO / LOG */
@@ -212,7 +215,7 @@ canvas {
 }
 
 pre {
-  background: #04060a;
+  background: var(--bg-input); /* Integrado con la paleta gris oscura */
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 1rem;
@@ -222,6 +225,21 @@ pre {
   max-height: 200px;
   overflow-y: auto;
   white-space: pre-wrap;
+}
+
+/* Scrollbar personalizado para el área log */
+pre::-webkit-scrollbar {
+  width: 6px;
+}
+pre::-webkit-scrollbar-track {
+  background: var(--bg-panel);
+}
+pre::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+pre::-webkit-scrollbar-thumb:hover {
+  background: var(--text-soft);
 }
 
 /* FOOTER */
