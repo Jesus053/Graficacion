@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Visualizador de Gráficos</title>
+    <link rel="stylesheet" href="./style/index.css">
+  </head>
+  <body>
+    <div class="app-container">
+      <header class="app-header">
+        <div class="logo-area">
+          <span class="icon">Barra</span>
+          <div>
+            <h1>Graficador Studio</h1>
+            <p>Generador dinámico de barras en Canvas</p>
+          </div>
+        </div>
+      </header>
+
+      <main class="app-layout">
+        <aside class="sidebar-panel">
+          <div class="card-header">
+            <h2>Configuración</h2>
+          </div>
+          
+          <div class="input-group">
+            <label for="data-input">Ingresa tus datos</label>
+            <textarea id="data-input" rows="5" placeholder="Ejemplo:&#30;Agostp, 20&#150;Febrero, 50&#60;Marzo, 10"></textarea>
+          </div>
+
+          <div class="actions-block">
+            <button id="draw-button" type="button" class="btn-primary"> Dibujar Gráfico</button>
+            <button id="example-button" type="button" class="btn-secondary"> Cargar Ejemplo</button>
+          </div>
+
+          <p id="error-text" class="error-message"></p>
+
+          <div class="guide-box">
+            <h4> Formato admitido</h4>
+            <p>Puedes usar valores simples separados por comas o un par <code>etiqueta, valor</code> por cada línea de texto.</p>
+            <p id="status-text" class="status-badge"></p>
+          </div>
+        </aside>
+
+        <section class="viewer-panel">
+          <div class="card-header">
+            <div>
+              <h2>Lienzo de Visualización</h2>
+              <p>El gráfico se actualizará automáticamente aquí</p>
+            </div>
+          </div>
+          <div class="canvas-wrapper">
+            <canvas id="circlechart" width="900" height="520"></canvas>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./dist/src/index.js" type="module"></script>
+  </body>
+</html>
