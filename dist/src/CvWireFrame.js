@@ -20,7 +20,7 @@ export class CvWireframe {
         let dim = new Dimension(this.canvas.width, this.canvas.height);
         if (clearFirst) {
             this.canvas.width = this.canvas.width;
-            this.g.fillStyle = "#0d1522";
+            this.g.fillStyle = "#000000";
             this.g.fillRect(0, 0, this.canvas.width, this.canvas.height);
         }
         this.maxX = dim.width - 1;
