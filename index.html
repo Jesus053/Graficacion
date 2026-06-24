@@ -2,61 +2,76 @@
 <html lang="es">
   <head>
     <meta charset="utf-8" />
-    <meta http-equiv="x-ua-compatible" content="ie=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Visualizador de Gráficos</title>
+    <title>Graficador de funciones</title>
     <link rel="stylesheet" href="./style/index.css">
   </head>
   <body>
-    <div class="app-container">
-      <header class="app-header">
-        <div class="logo-area">
-          <span class="icon">Barra</span>
-          <div>
-            <h1>Graficador Studio</h1>
-            <p>Generador dinámico de barras en Canvas</p>
-          </div>
-        </div>
+    <main class="page">
+      <header class="topbar">
+        <h1>Graficador</h1>
+        
       </header>
 
-      <main class="app-layout">
-        <aside class="sidebar-panel">
-          <div class="card-header">
-            <h2>Configuración</h2>
-          </div>
-          
-          <div class="input-group">
-            <label for="data-input">Ingresa tus datos</label>
-            <textarea id="data-input" rows="5" placeholder="Ejemplo:&#30;Agostp, 20&#150;Febrero, 50&#60;Marzo, 10"></textarea>
+      <section class="workspace">
+        <!-- Panel Izquierdo de Controles -->
+        <div class="panel">
+          <div class="group">
+            <label for="function-input">Función matemática</label>
+            <input id="function-input" type="text" placeholder="Ejemplo: Math.sin(x)">
           </div>
 
-          <div class="actions-block">
-            <button id="draw-button" type="button" class="btn-primary"> Dibujar Gráfico</button>
-            <button id="example-button" type="button" class="btn-secondary"> Cargar Ejemplo</button>
+          <div class="toggle-group">
+            <label class="toggle-item" for="show-axes">
+              <input id="show-axes" type="checkbox" checked>
+              <span>Mostrar ejes</span>
+            </label>
+            <label class="toggle-item" for="show-grid">
+              <input id="show-grid" type="checkbox" checked>
+              <span>Mostrar cuadrícula</span>
+            </label>
           </div>
 
-          <p id="error-text" class="error-message"></p>
-
-          <div class="guide-box">
-            <h4> Formato admitido</h4>
-            <p>Puedes usar valores simples separados por comas o un par <code>etiqueta, valor</code> por cada línea de texto.</p>
-            <p id="status-text" class="status-badge"></p>
+          <div class="button-grid">
+            <button id="draw-button" type="button" class="btn-main">Graficar</button>
+            <button id="example-button" type="button" class="btn-sub">Ejemplo</button>
           </div>
-        </aside>
 
-        <section class="viewer-panel">
-          <div class="card-header">
-            <div>
-              <h2>Lienzo de Visualización</h2>
-              <p>El gráfico se actualizará automáticamente aquí</p>
-            </div>
+          <div class="button-grid triple">
+            <button id="zoom-in" type="button" class="btn-sub">Zoom +</button>
+            <button id="zoom-out" type="button" class="btn-sub">Zoom -</button>
+            <button id="reset-view" type="button" class="btn-sub">Reset</button>
           </div>
-          <div class="canvas-wrapper">
+
+          <p id="error-text" class="error-text"></p>
+
+          <div class="info-box">
+            <p><strong>Función actual:</strong> <span id="active-function">Ninguna</span></p>
+            <p><strong>Vista:</strong> <span id="status-text">Ejemplo</span></p>
+          </div>
+
+          <div class="help-box">
+            <h3>expreciones:</h3>
+            <ul>
+              <li><code>x</code></li>
+              <li><code>x*x - 4</code></li>
+              <li><code>Math.sin(x)</code></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Panel Derecho del Canvas -->
+        <div class="canvas-card">
+          <div class="canvas-header">
+            <h2>Canvas</h2>
+           
+          </div>
+          <div class="chart">
             <canvas id="circlechart" width="900" height="520"></canvas>
           </div>
-        </section>
-      </main>
-    </div>
+        </div>
+      </section>
+    </main>
 
     <script src="./dist/src/index.js" type="module"></script>
   </body>
